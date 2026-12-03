@@ -32,14 +32,15 @@ The skill rests on three terms.
 
 **Vertical slice.** Write one test at one seam, then the minimal implementation, then repeat. The first cycle is a **tracer bullet** that proves a single path end to end. The opposite is horizontal slicing: all the tests first, then all the code. Tests written in bulk verify *imagined* behaviour. They check the shape of things rather than what a user does, and they commit you to a test structure before you understand the implementation.
 
-**Pre-agreed seam.** A seam is the public boundary you observe behaviour at without reaching inside. The rule has no exceptions. No test goes at an unconfirmed seam. In the full chain the seams are agreed earlier, during [to-spec](https://aihero.dev/skills-to-spec): "`/tdd` is told to only work at pre-agreed test seams, `/code-review` checks that only agreed-upon test seams were used." Invoked on its own, `tdd` asks you directly.
+**Pre-agreed seam and invariant.** A seam is the public boundary you observe behaviour at without reaching inside. No test goes at an unconfirmed seam. At each seam, prefer asserting **invariants** across an **input domain** (through integration, property-based, or fuzz tests) over isolated point examples; temporary unit **scaffolding** used to drive internal helpers gets folded into the seam tests or deleted before finishing. In the full chain the seams and invariants are agreed earlier, during [to-spec](https://aihero.dev/skills-to-spec). Invoked on its own, `tdd` asks you directly.
 
-The three anti-patterns it is written to prevent:
+The four anti-patterns it is written to prevent:
 
 | Anti-pattern | The tell |
 | --- | --- |
 | Implementation-coupled | The test breaks when you rename an internal function, though behaviour did not change. Mocked internal collaborators, asserted call counts, database queries used to verify instead of the interface. |
-| Tautological | The expected value is computed the way the code computes it, so the test passes by construction. Expected values have to come from somewhere else: a known-good literal, a worked example, the spec. |
+| Leftover scaffolding | Internal unit tests remain in the diff after the seam invariant passes, locking internal structure in place and adding review noise. |
+| Tautological | The expected value is computed the way the code computes it, so the test passes by construction. Expected values have to come from somewhere else: a known-good literal, a worked example, an algebraic invariant, or the spec. |
 | Horizontal slicing | A batch of tests landed before any implementation. |
 
 Mocks are for system boundaries only: external APIs, time, randomness, sometimes the filesystem or the database. Never mock your own modules.

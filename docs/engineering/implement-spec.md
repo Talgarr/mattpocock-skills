@@ -26,8 +26,10 @@ You invoke this by typing `/implement-spec`, and the agent won't reach for it on
 Everything lands on one branch. Each implementer:
 
 1. confirms its worktree is based on the integration branch before it starts,
-2. builds its ticket with [tdd](https://aihero.dev/skills-tdd), red-green one slice at a time,
+2. builds its ticket with [tdd](https://aihero.dev/skills-tdd), red-green one slice at a time, passing configured static gates and seam suites without suppressions,
 3. merges the integration branch tip into its own branch before reporting done, so landing it is a fast-forward.
+
+Once every ticket has merged onto the integration branch, the orchestrator runs the full static gates, acceptance/invariant suite, and local simulation verification (when configured in `docs/agents/verification.md`) before calling `code-review`.
 
 The tracker decides whether a pull request exists at all. If your tracker closes work through PRs, or you ask for one, the skill opens a draft PR after the first merge and marks it ready at the end. Otherwise the run stops on the integration branch with every ticket resolved the way your tracker closes work, which works fully offline against a local markdown tracker.
 

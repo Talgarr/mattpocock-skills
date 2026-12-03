@@ -36,10 +36,10 @@ Step 1 depends on the tracker doc, which [setup-matt-pocock-skills](https://aihe
 
 | | Standards | Spec |
 | --- | --- | --- |
-| Question | Is it built right? | Is it the right thing? |
-| Reads | The repo's documented standards, plus the smell baseline | The originating issue or spec |
-| Reports | Documented breaches (can be hard), and smells (always judgement calls) | Missing or partial requirements, scope creep, requirements implemented wrongly |
-| Every finding cites | The standards file and the rule, or the named smell plus the hunk | The line of the spec |
+| Question | Is it built right? | Is it the right thing, and verified at the agreed seams? |
+| Reads | The repo's documented standards (`CODING_STANDARDS.md`, `CONTRIBUTING.md`, `docs/agents/verification.md`), plus the smell baseline | The originating issue or spec, plus `docs/agents/verification.md` |
+| Reports | Documented breaches (can be hard), and smells (always judgement calls) | Missing or partial requirements, scope creep, wrong implementations, and verification gaps (missing seam invariants or simulation coverage, leftover internal unit scaffolding, weakened assertions, new static-gate suppressions) |
+| Every finding cites | The standards file and the rule, or the named smell plus the hunk | The line of the spec or the diff hunk |
 
 This design exists to avoid a generic review skill that does not know your standards. Such a skill flags what is deliberate in your codebase and misses the invariants your codebase depends on. So the repo's own documentation is the [primary source](https://www.aihero.dev/ai-coding-dictionary/primary-source) on the Standards axis, and **the repo always overrides**.
 

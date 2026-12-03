@@ -14,6 +14,19 @@ test("user can checkout with valid cart", async () => {
 });
 ```
 
+**Invariant-style**: Assert a law across a formally defined input domain (property-based, fuzz, or corpus test) rather than a single example.
+
+```typescript
+// GOOD: Asserts an invariant across an input class at the seam
+test("slug normalizer preserves any valid [a-z0-9-]+ identifier", () => {
+  fc.assert(
+    fc.property(fc.stringMatching(/^[a-z0-9]+(-[a-z0-9]+)*$/), (valid) => {
+      expect(parseSlug(valid)).toEqual({ ok: true, slug: valid });
+    }),
+  );
+});
+```
+
 Characteristics:
 
 - Tests behavior users/callers care about

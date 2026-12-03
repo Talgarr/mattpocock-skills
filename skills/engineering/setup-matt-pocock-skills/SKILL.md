@@ -1,6 +1,6 @@
 ---
 name: setup-matt-pocock-skills
-description: "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills."
+description: "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, domain doc layout, and verification gates. Run once before first use of the other engineering skills."
 disable-model-invocation: true
 ---
 
@@ -11,6 +11,7 @@ Scaffold the per-repo configuration that the engineering skills assume:
 - **Issue tracker**: where issues live (GitHub by default; local markdown is also supported out of the box)
 - **Triage labels**: the strings used for the five canonical triage roles
 - **Domain docs**: where `GLOSSARY.md` and ADRs live, and the consumer rules for reading them
+- **Verification**: static gates (types, lint, SAST), seam suites, and any local simulation of the deployed system
 
 This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write.
 
@@ -28,6 +29,7 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - `.scratch/`: a sign that a local-markdown issue tracker convention is already in use
 - Is the `triage` skill installed? (a `triage` skill folder alongside this one, or `triage` in your available skills.) This decides whether Section B runs at all.
 - Monorepo signals: a `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or a populated `packages/*` with its own `src/`. These are present only in a genuinely large multi-package repo; their absence means single-context, which is almost every repo.
+- Verification and simulation signals: typecheck, linter, and SAST configs, test and acceptance scripts, and any local simulation directory, compose file, or fake/emulator harness that reproduces the deployed topology locally.
 
 ### 2. Present findings and ask
 
@@ -62,12 +64,24 @@ The defaults are the five canonical roles, each label string equal to its name: 
 
 Offer **multi-context** (a root `GLOSSARY-MAP.md` pointing to per-context `GLOSSARY.md` files) only when exploration found monorepo signals. Then confirm which layout they want.
 
+**Section D: Verification and local simulation.**
+
+> Explainer: Downstream skills (`to-spec`, `tdd`, `implement`, `implement-spec`, `code-review`) read `docs/agents/verification.md` for the static gates that must stay green, the seam suites to run, and how to exercise the local simulation.
+
+Propose what exploration found across three slots, and ask the user to confirm or fill gaps:
+
+- **Static gates**: commands that check source without running it (typecheck, lint, SAST, format).
+- **Seam and acceptance suites**: commands for targeted seam tests and full acceptance, property-based, or fuzz suites.
+- **Local simulation** (or **None**): how to boot a locally controlled reproduction of the deployed system with external dependencies faked or emulated, how to inject inputs or faults, and where to inspect outputs, logs, and probes.
+
+Record the confirmed setup in `docs/agents/verification.md`. When a slot has no tool yet (for instance, a pure library with no local simulation), record `None` rather than inventing one.
+
 ### 3. Confirm and edit
 
 Show the user a draft of:
 
 - The `## Agent skills` block to add to whichever of `CLAUDE.md` / `AGENTS.md` is being edited (see step 4 for selection rules)
-- The contents of `docs/agents/issue-tracker.md`, `docs/agents/domain.md`, and `docs/agents/triage-labels.md` (the last only when `triage` is installed)
+- The contents of `docs/agents/issue-tracker.md`, `docs/agents/domain.md`, `docs/agents/verification.md`, and `docs/agents/triage-labels.md` (the last only when `triage` is installed)
 
 Let them edit before writing.
 
@@ -99,6 +113,10 @@ The block:
 ### Domain docs
 
 [one-line summary of layout: "single-context" or "multi-context"]. See `docs/agents/domain.md`.
+
+### Verification
+
+[one-line summary of static gates, seam suites, and local simulation]. See `docs/agents/verification.md`.
 ```
 
 On GitLab, end the `### Issue tracker` summary with: "Write merge request (MR) descriptions with the `pr` skill."
@@ -114,6 +132,7 @@ Then write the docs files using the seed templates in this skill folder as a sta
 - [issue-tracker-local.md](./issue-tracker-local.md): local-markdown issue tracker
 - [triage-labels.md](./triage-labels.md): label mapping (only if `triage` is installed)
 - [domain.md](./domain.md): domain doc consumer rules + layout
+- [verification.md](./verification.md): static gates, seam suites, and local simulation
 
 For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch using the user's description.
 

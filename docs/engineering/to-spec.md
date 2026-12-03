@@ -27,11 +27,11 @@ The spec exists because context windows end. You settled many things while [gril
 
 So the spec does not validate or decide anything. It records what you decided, in your project's own vocabulary, so a fresh session can pick up the work without you explaining it again. If the spec states something you never said, that is a defect.
 
-## Seams before prose
+## Seams and invariants before prose
 
-Before it writes anything, `to-spec` sketches the **seams** where the feature will be tested, and checks them with you. It prefers existing seams to new ones, and picks the highest seam it can. The ideal number of seams for a change is one.
+Before it writes anything, `to-spec` sketches the **seams**, **input domains**, and **invariants** that will verify the feature (plus any **local simulation** fixtures and probes when the repo configures one in `docs/agents/verification.md`), and checks them with you. It prefers existing seams to new ones, picks the highest seam it can, and defines laws across input classes (for integration, property-based, or fuzz tests) rather than isolated unit examples. The ideal number of seams for a change is one.
 
-Other skills use those agreed seams later. [tdd](https://aihero.dev/skills-tdd) works only at seams you agreed in advance. [code-review](https://aihero.dev/skills-code-review) reviews the diff against the spec, so a seam nobody agreed to shows up as a review finding. Both connections go through this document. That is why you should take the seam conversation seriously here, and not leave it for implementation.
+Other skills use those agreed seams and invariants later. [tdd](https://aihero.dev/skills-tdd) works only at seams you agreed in advance. [code-review](https://aihero.dev/skills-code-review) reviews the diff against the spec, so missing invariants, leftover internal unit scaffolding, or unagreed seams show up as review findings. Both connections go through this document. That is why you should take the seam and invariant conversation seriously here, and not leave it for implementation.
 
 ## Common questions
 
